@@ -1,9 +1,5 @@
 import streamlit as st
 
-# =====================================
-# PAGE CONFIG
-# =====================================
-
 st.set_page_config(
     page_title="VIDENICHI MOON PHASE",
     page_icon="🌙",
@@ -12,232 +8,202 @@ st.set_page_config(
 )
 
 # =====================================
-# CUSTOM CSS
+# STYLE
 # =====================================
 
 st.markdown("""
 <style>
-
 .stApp {
-    background: linear-gradient(135deg, #10091F, #211338);
-    color: #FFFFFF;
+    background: #100B1D;
+    color: #F5EEFF;
 }
 
 .block-container {
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-    max-width: 1250px;
+    max-width: 1400px;
+    padding: 3.5rem 3rem 5rem 3rem;
 }
 
 [data-testid="stSidebar"] {
-    background-color: #180F2B;
-    border-right: 1px solid #493568;
+    background: #191128;
+    border-right: 1px solid #39284F;
+}
+
+[data-testid="stSidebar"] .block-container {
+    padding: 2rem 1.2rem;
+}
+
+.stRadio > div {
+    gap: 14px;
+}
+
+.stRadio label {
+    padding: 8px 10px;
+    border-radius: 10px;
 }
 
 .hero {
-    background: linear-gradient(120deg, #32165C, #6842A0, #9873C9);
-    padding: 55px 45px;
+    background: linear-gradient(120deg, #26163E, #49306A, #7653A0);
+    border: 1px solid #8A6AB3;
     border-radius: 25px;
-    border-left: 8px solid #D5B5FF;
-    margin-bottom: 35px;
+    padding: 45px;
+    min-height: 280px;
+    margin-bottom: 45px;
 }
 
 .hero h1 {
+    font-size: 43px;
     color: white;
-    font-size: 48px;
-    font-weight: 800;
+    line-height: 1.2;
 }
 
 .hero p {
-    color: #F0E5FF;
+    color: #E2D4F5;
     font-size: 17px;
 }
 
-.section-title {
-    font-size: 27px;
+.eyebrow {
+    color: #D5B9FF;
+    letter-spacing: 3px;
+    font-size: 12px;
     font-weight: bold;
-    color: #E4CEFF;
-    margin-top: 30px;
 }
 
-.stat-card {
-    background: #281B3F;
-    border: 1px solid #634787;
+.section-heading {
+    color: #E7D5FF;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 35px 0 20px 0;
+}
+
+.feature {
+    background: #211733;
+    border: 1px solid #49345F;
     border-radius: 18px;
-    padding: 24px;
-    min-height: 125px;
+    padding: 25px;
+    min-height: 155px;
+    margin-bottom: 15px;
 }
 
-.stat-card p {
-    color: #CBB5E9;
+.feature h3 {
+    color: #E6D4FF;
 }
 
-.stat-card h2 {
-    color: white;
-    font-size: 30px;
-}
-
-.info-card {
-    background: #241837;
-    border: 1px solid #493568;
-    border-radius: 16px;
-    padding: 22px;
-    min-height: 140px;
-}
-
-.info-card h3 {
-    color: #DCC4FF;
-}
-
-.info-card p {
-    color: #D9CDE8;
+.feature p {
+    color: #C8B8DC;
 }
 
 .footer {
     text-align: center;
-    color: #A995C9;
-    padding: 35px;
+    color: #9D89B7;
+    padding: 45px 0 15px 0;
 }
-
 </style>
 """, unsafe_allow_html=True)
 
 # =====================================
-# SIDEBAR
+# SIDEBAR NAVIGATION
 # =====================================
 
 with st.sidebar:
-
-    st.markdown("## 🌙 VIDENICHI")
+    st.markdown("# 🌙 VIDENICHI")
     st.caption("MOON PHASE PROJECT")
 
-    st.divider()
-
-    st.markdown("### ✦ EXPLORE")
+    st.markdown("---")
+    st.caption("DISCOVER")
 
     menu = st.radio(
         "Navigation",
         [
-            "Moon Overview",
-            "Lunar Phases",
-            "Lunar Calendar",
-            "Moon Simulator",
-            "Astronomy & Theory",
-            "Algorithm & Coding",
-            "System Design",
-            "Our Team",
-            "Documentation"
+            "⌂  Home",
+            "🌘  Moon Phases",
+            "📅  Lunar Calendar",
+            "🌌  Moon Simulator",
+            "🔭  Explore Astronomy",
+            "💻  Project & Coding",
+            "👥  Our Team"
         ],
         label_visibility="collapsed"
     )
 
-    st.divider()
-
-    st.markdown("### ✦ PROJECT")
-    st.caption("VIDENICHI MOON PHASE")
-    st.caption("Astronomy Project • 2026")
+    st.markdown("---")
+    st.caption("EXPLORE THE MOON")
+    st.caption("Astronomy Project · 2026")
 
 # =====================================
-# HEADER
+# HOME
 # =====================================
 
-st.markdown("""
-<div class="hero">
-    <p>✦ ASTRONOMY PROJECT • LUNAR EXPLORATION ✦</p>
-    <h1>🌙 VIDENICHI MOON PHASE</h1>
-    <p>
-    Explore the Beauty and Science of the Moon.
-    Discover its phases, cycles, and mysteries.
-    </p>
-</div>
-""", unsafe_allow_html=True)
+if menu == "⌂  Home":
 
-# =====================================
-# MOON OVERVIEW
-# =====================================
-
-if menu == "Moon Overview":
+    st.markdown("""
+    <div class="hero">
+        <div class="eyebrow">ASTRONOMY • LUNAR EXPLORATION</div>
+        <h1>Discover the Beauty<br>of the Moon.</h1>
+        <p>
+        Explore lunar phases, understand the Moon's
+        journey, and discover the science of our
+        natural satellite.
+        </p>
+        <div style="font-size:55px; margin-top:15px;">
+        🌙 ✦
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.markdown(
-        '<div class="section-title">✦ Moon Overview</div>',
+        '<div class="section-heading">✦ Explore the Universe</div>',
         unsafe_allow_html=True
     )
 
-    st.write("""
-    Welcome to VIDENICHI MOON PHASE!
-
-    This website is an astronomy project designed
-    to explore lunar phases, understand the Moon's
-    cycle, and discover interesting facts about
-    Earth's natural satellite.
-    """)
-
-    st.write("")
-
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        st.markdown("""
-        <div class="stat-card">
-            <p>Number of Lunar Phases</p>
-            <h2>8</h2>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with col2:
-        st.markdown("""
-        <div class="stat-card">
-            <p>Average Lunar Cycle</p>
-            <h2>29.5 Days</h2>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with col3:
-        st.markdown("""
-        <div class="stat-card">
-            <p>Project Status</p>
-            <h2>Developing</h2>
-        </div>
-        """, unsafe_allow_html=True)
-
-    st.markdown(
-        '<div class="section-title">✦ Discover the Moon</div>',
-        unsafe_allow_html=True
-    )
-
-    c1, c2 = st.columns(2)
+    c1, c2 = st.columns(2, gap="large")
 
     with c1:
         st.markdown("""
-        <div class="info-card">
-            <h3>🌑 Lunar Phases</h3>
-            <p>Explore the eight main phases of the Moon.</p>
+        <div class="feature">
+        <h3>🌘 Moon Phases</h3>
+        <p>Discover the different appearances of the Moon
+        throughout its lunar cycle.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.markdown("""
+        <div class="feature">
+        <h3>🌌 Moon Simulator</h3>
+        <p>Explore how the Moon changes its appearance
+        during its orbit.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.markdown("""
+        <div class="feature">
+        <h3>💻 Project & Coding</h3>
+        <p>Learn about the algorithms and development
+        behind this project.</p>
         </div>
         """, unsafe_allow_html=True)
 
     with c2:
         st.markdown("""
-        <div class="info-card">
-            <h3>📅 Lunar Calendar</h3>
-            <p>Explore the changing lunar cycle.</p>
+        <div class="feature">
+        <h3>📅 Lunar Calendar</h3>
+        <p>Explore dates and information about
+        the lunar cycle.</p>
         </div>
         """, unsafe_allow_html=True)
 
-    c3, c4 = st.columns(2)
-
-    with c3:
         st.markdown("""
-        <div class="info-card">
-            <h3>🌌 Moon Simulator</h3>
-            <p>Discover how the Moon changes appearance.</p>
+        <div class="feature">
+        <h3>🔭 Explore Astronomy</h3>
+        <p>Learn interesting scientific facts
+        about the Moon and space.</p>
         </div>
         """, unsafe_allow_html=True)
 
-    with c4:
         st.markdown("""
-        <div class="info-card">
-            <h3>🔭 Astronomy & Theory</h3>
-            <p>Learn the science behind lunar phases.</p>
+        <div class="feature">
+        <h3>👥 Our Team</h3>
+        <p>Meet the people behind
+        VIDENICHI MOON PHASE.</p>
         </div>
         """, unsafe_allow_html=True)
 
@@ -245,37 +211,35 @@ if menu == "Moon Overview":
 # OTHER PAGES
 # =====================================
 
-elif menu == "Lunar Phases":
-    st.header("🌑 Lunar Phases")
-    st.info("Lunar phase information will be added here.")
+elif menu == "🌘  Moon Phases":
+    st.title("🌘 Moon Phases")
+    st.write("Discover the eight main phases of the Moon.")
+    st.info("Moon phase content will be developed here.")
 
-elif menu == "Lunar Calendar":
-    st.header("📅 Lunar Calendar")
-    st.info("Lunar calendar will be added here.")
+elif menu == "📅  Lunar Calendar":
+    st.title("📅 Lunar Calendar")
+    st.write("Explore the lunar calendar.")
+    st.info("Calendar feature will be developed here.")
 
-elif menu == "Moon Simulator":
-    st.header("🌌 Moon Simulator")
-    st.info("Moon simulation will be added here.")
+elif menu == "🌌  Moon Simulator":
+    st.title("🌌 Moon Simulator")
+    st.write("Explore the movement and appearance of the Moon.")
+    st.info("Moon simulator will be developed here.")
 
-elif menu == "Astronomy & Theory":
-    st.header("🔭 Astronomy & Theory")
+elif menu == "🔭  Explore Astronomy":
+    st.title("🔭 Explore Astronomy")
+    st.write("Discover astronomy concepts and lunar science.")
     st.info("Astronomy materials will be added here.")
 
-elif menu == "Algorithm & Coding":
-    st.header("💻 Algorithm & Coding")
-    st.info("Algorithms and source code will be added here.")
-
-elif menu == "System Design":
-    st.header("⚙️ System Design")
-    st.info("System design and flowchart will be added here.")
-
-elif menu == "Our Team":
-    st.header("👥 Our Team")
-    st.info("Group member information will be added here.")
-
-elif menu == "Documentation":
-    st.header("📄 Documentation")
+elif menu == "💻  Project & Coding":
+    st.title("💻 Project & Coding")
+    st.write("Explore the algorithm and source code.")
     st.info("Project documentation will be added here.")
+
+elif menu == "👥  Our Team":
+    st.title("👥 Our Team")
+    st.write("Meet the members of VIDENICHI MOON PHASE.")
+    st.info("Team information will be added here.")
 
 # =====================================
 # FOOTER
