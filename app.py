@@ -469,10 +469,43 @@ elif menu == "Our Team":
     st.title("👥 Our Team")
 
     st.write("""
-    Meet the people behind VIDENICHI MOON PHASE.
+    Meet the team behind VIDENICHI MOON PHASE.
     """)
+    
+    st.markdown("### Project Members")
 
-    st.info("Group member profiles will be added here.")
+    members = [
+        {
+            "name": "Devina Afriza Dwi Lestari",
+            "nim": "2602006",
+        },
+        {
+            "name": "Dwi Felisya",
+            "nim": "2609151",
+        },
+        {
+            "name": "Evelyna Chiara Prasaya",
+            "nim": "2612561",
+        },
+        {
+            "name": "Nisrina Puteri Effendi",
+            "nim": "2608336",
+        }
+    ]
+
+    col1, col2 = st.columns(2, gap="large")
+
+    for i, member in enumerate(members):
+        with [col1, col2][i % 2]:
+            st.markdown(
+                f"""
+                <div class="info-card">
+                    <h3>🌙 {member['name']}</h3>
+                    <p>NIM: {member['nim']}</p>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
 
 
 # ==========================================
