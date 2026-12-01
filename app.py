@@ -231,20 +231,18 @@ with st.sidebar:
 if menu == "Moon Overview":
 
     st.markdown("""
-    <div class="hero">
-        <div class="hero-label">
-            ASTRONOMY PROJECT · LUNAR EXPLORATION
-        </div>
-
-        <h1>VIDENICHI MOON PHASE</h1>
-
-        <p>
+<div class="hero">
+    <div class="hero-label">
+        ASTRONOMY PROJECT · LUNAR EXPLORATION
+    </div>
+    <h1>VIDENICHI MOON PHASE</h1>
+    <p>
         Explore the Beauty and Science of the Moon.
         Discover its phases, cycles, and the fascinating
         relationship between Earth, the Moon, and the Sun.
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
+    </p>
+</div>
+""", unsafe_allow_html=True)
 
     st.markdown("""
     <div class="section-title">
