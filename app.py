@@ -1,14 +1,14 @@
 import streamlit as st
 
 # =====================================
-# PAGE CONFIGURATION
+# PAGE CONFIG
 # =====================================
 
 st.set_page_config(
-    page_title="Moon Phase | Explore the Moon",
+    page_title="VIDENICHI MOON PHASE",
     page_icon="🌙",
     layout="wide",
-    initial_sidebar_state="collapsed"
+    initial_sidebar_state="expanded"
 )
 
 # =====================================
@@ -18,214 +18,264 @@ st.set_page_config(
 st.markdown("""
 <style>
 
-/* MAIN BACKGROUND */
 .stApp {
-    background: linear-gradient(
-        135deg,
-        #10091F,
-        #1B1033,
-        #241344
-    );
+    background: linear-gradient(135deg, #10091F, #211338);
     color: #FFFFFF;
 }
 
-/* HIDE STREAMLIT HEADER */
-header {
-    visibility: hidden;
-}
-
-footer {
-    visibility: hidden;
-}
-
-/* MAIN CONTAINER */
 .block-container {
     padding-top: 2rem;
     padding-bottom: 3rem;
-    max-width: 1200px;
+    max-width: 1250px;
 }
 
-/* HERO SECTION */
+[data-testid="stSidebar"] {
+    background-color: #180F2B;
+    border-right: 1px solid #493568;
+}
+
 .hero {
-    background: linear-gradient(
-        120deg,
-        #241344,
-        #56358B,
-        #8060B5
-    );
-    padding: 65px 50px;
+    background: linear-gradient(120deg, #32165C, #6842A0, #9873C9);
+    padding: 55px 45px;
     border-radius: 25px;
-    border: 1px solid #A98ADD;
-    box-shadow: 0 10px 40px rgba(130, 90, 200, 0.2);
-    text-align: center;
+    border-left: 8px solid #D5B5FF;
+    margin-bottom: 35px;
 }
 
 .hero h1 {
-    color: #FFFFFF;
-    font-size: 58px;
+    color: white;
+    font-size: 48px;
     font-weight: 800;
-    letter-spacing: 3px;
 }
 
 .hero p {
-    color: #E9DDFB;
-    font-size: 19px;
+    color: #F0E5FF;
+    font-size: 17px;
 }
 
-/* SECTION TITLE */
 .section-title {
-    color: #D8BFFF;
     font-size: 27px;
     font-weight: bold;
-    margin-top: 35px;
+    color: #E4CEFF;
+    margin-top: 30px;
 }
 
-/* INFO CARDS */
-.info-card {
-    background: linear-gradient(
-        145deg,
-        #24183C,
-        #38245B
-    );
-    padding: 25px;
+.stat-card {
+    background: #281B3F;
+    border: 1px solid #634787;
     border-radius: 18px;
-    border: 1px solid #654A91;
-    min-height: 150px;
+    padding: 24px;
+    min-height: 125px;
+}
+
+.stat-card p {
+    color: #CBB5E9;
+}
+
+.stat-card h2 {
+    color: white;
+    font-size: 30px;
+}
+
+.info-card {
+    background: #241837;
+    border: 1px solid #493568;
+    border-radius: 16px;
+    padding: 22px;
+    min-height: 140px;
 }
 
 .info-card h3 {
-    color: #D8BFFF;
-    font-size: 20px;
+    color: #DCC4FF;
 }
 
 .info-card p {
-    color: #E8DDF7;
-    font-size: 15px;
+    color: #D9CDE8;
 }
 
-/* FOOTER */
 .footer {
     text-align: center;
     color: #A995C9;
-    font-size: 13px;
-    padding: 30px;
-}
-
-/* BUTTON */
-.stButton button {
-    background-color: #8060B5;
-    color: white;
-    border-radius: 12px;
-    border: 1px solid #C8A2F5;
-}
-
-.stButton button:hover {
-    background-color: #A17AD5;
-    color: white;
-    border: 1px solid white;
+    padding: 35px;
 }
 
 </style>
 """, unsafe_allow_html=True)
 
 # =====================================
-# HERO / HEADER
+# SIDEBAR
+# =====================================
+
+with st.sidebar:
+
+    st.markdown("## 🌙 VIDENICHI")
+    st.caption("MOON PHASE PROJECT")
+
+    st.divider()
+
+    st.markdown("### ✦ EXPLORE")
+
+    menu = st.radio(
+        "Navigation",
+        [
+            "Moon Overview",
+            "Lunar Phases",
+            "Lunar Calendar",
+            "Moon Simulator",
+            "Astronomy & Theory",
+            "Algorithm & Coding",
+            "System Design",
+            "Our Team",
+            "Documentation"
+        ],
+        label_visibility="collapsed"
+    )
+
+    st.divider()
+
+    st.markdown("### ✦ PROJECT")
+    st.caption("VIDENICHI MOON PHASE")
+    st.caption("Astronomy Project • 2026")
+
+# =====================================
+# HEADER
 # =====================================
 
 st.markdown("""
 <div class="hero">
-
-    <p>✦ ASTRONOMY • LUNAR EXPLORATION ✦</p>
-
-    <h1>🌙 MOON PHASE</h1>
-
+    <p>✦ ASTRONOMY PROJECT • LUNAR EXPLORATION ✦</p>
+    <h1>🌙 VIDENICHI MOON PHASE</h1>
     <p>
-        Explore the Beauty and Mystery of the Moon
+    Explore the Beauty and Science of the Moon.
+    Discover its phases, cycles, and mysteries.
     </p>
-
 </div>
 """, unsafe_allow_html=True)
 
-
 # =====================================
-# WELCOME SECTION
-# =====================================
-
-st.markdown("""
-<div class="section-title">
-    ✦ Welcome to Moon Phase
-</div>
-""", unsafe_allow_html=True)
-
-st.markdown("""
-<p style="color:#D8C9EC; font-size:16px;">
-Discover the fascinating world of the Moon.
-Explore its beauty, understand its phases,
-and learn more about our natural satellite.
-</p>
-""", unsafe_allow_html=True)
-
-
-# =====================================
-# EXPLORE SECTION
+# MOON OVERVIEW
 # =====================================
 
-st.markdown("""
-<div class="section-title">
-    ✦ Explore Our Website
-</div>
-""", unsafe_allow_html=True)
+if menu == "Moon Overview":
 
-col1, col2 = st.columns(2)
+    st.markdown(
+        '<div class="section-title">✦ Moon Overview</div>',
+        unsafe_allow_html=True
+    )
 
-with col1:
-    st.markdown("""
-    <div class="info-card">
-        <h3>🌑 Moon Information</h3>
-        <p>
-        Discover interesting information
-        about the Moon and its characteristics.
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
+    st.write("""
+    Welcome to VIDENICHI MOON PHASE!
 
-with col2:
-    st.markdown("""
-    <div class="info-card">
-        <h3>🌙 Lunar Phases</h3>
-        <p>
-        Explore the different phases
-        of the Moon throughout its cycle.
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
+    This website is an astronomy project designed
+    to explore lunar phases, understand the Moon's
+    cycle, and discover interesting facts about
+    Earth's natural satellite.
+    """)
 
-st.write("")
+    st.write("")
 
-col3, col4 = st.columns(2)
+    col1, col2, col3 = st.columns(3)
 
-with col3:
-    st.markdown("""
-    <div class="info-card">
-        <h3>📅 Moon Calendar</h3>
-        <p>
-        Discover the lunar calendar
-        and the changing appearance of the Moon.
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
+    with col1:
+        st.markdown("""
+        <div class="stat-card">
+            <p>Number of Lunar Phases</p>
+            <h2>8</h2>
+        </div>
+        """, unsafe_allow_html=True)
 
-with col4:
-    st.markdown("""
-    <div class="info-card">
-        <h3>🔭 Astronomy</h3>
-        <p>
-        Learn more about astronomy
-        and the relationship between Earth and Moon.
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
+    with col2:
+        st.markdown("""
+        <div class="stat-card">
+            <p>Average Lunar Cycle</p>
+            <h2>29.5 Days</h2>
+        </div>
+        """, unsafe_allow_html=True)
 
+    with col3:
+        st.markdown("""
+        <div class="stat-card">
+            <p>Project Status</p>
+            <h2>Developing</h2>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.markdown(
+        '<div class="section-title">✦ Discover the Moon</div>',
+        unsafe_allow_html=True
+    )
+
+    c1, c2 = st.columns(2)
+
+    with c1:
+        st.markdown("""
+        <div class="info-card">
+            <h3>🌑 Lunar Phases</h3>
+            <p>Explore the eight main phases of the Moon.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with c2:
+        st.markdown("""
+        <div class="info-card">
+            <h3>📅 Lunar Calendar</h3>
+            <p>Explore the changing lunar cycle.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    c3, c4 = st.columns(2)
+
+    with c3:
+        st.markdown("""
+        <div class="info-card">
+            <h3>🌌 Moon Simulator</h3>
+            <p>Discover how the Moon changes appearance.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with c4:
+        st.markdown("""
+        <div class="info-card">
+            <h3>🔭 Astronomy & Theory</h3>
+            <p>Learn the science behind lunar phases.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+# =====================================
+# OTHER PAGES
+# =====================================
+
+elif menu == "Lunar Phases":
+    st.header("🌑 Lunar Phases")
+    st.info("Lunar phase information will be added here.")
+
+elif menu == "Lunar Calendar":
+    st.header("📅 Lunar Calendar")
+    st.info("Lunar calendar will be added here.")
+
+elif menu == "Moon Simulator":
+    st.header("🌌 Moon Simulator")
+    st.info("Moon simulation will be added here.")
+
+elif menu == "Astronomy & Theory":
+    st.header("🔭 Astronomy & Theory")
+    st.info("Astronomy materials will be added here.")
+
+elif menu == "Algorithm & Coding":
+    st.header("💻 Algorithm & Coding")
+    st.info("Algorithms and source code will be added here.")
+
+elif menu == "System Design":
+    st.header("⚙️ System Design")
+    st.info("System design and flowchart will be added here.")
+
+elif menu == "Our Team":
+    st.header("👥 Our Team")
+    st.info("Group member information will be added here.")
+
+elif menu == "Documentation":
+    st.header("📄 Documentation")
+    st.info("Project documentation will be added here.")
 
 # =====================================
 # FOOTER
@@ -233,12 +283,8 @@ with col4:
 
 st.markdown("""
 <div class="footer">
-
-    ✦ MOON PHASE PROJECT ✦
-
+    ✦ VIDENICHI MOON PHASE ✦
     <p>Explore • Discover • Understand</p>
-
-    Made with curiosity and passion for astronomy 🌙
-
+    <p>Astronomy Project 2026</p>
 </div>
 """, unsafe_allow_html=True)
