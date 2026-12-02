@@ -266,24 +266,37 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-pages = [
-    "HOME",
-    "LUNAR PHASES",
-    "LUNAR CALENDAR",
-    "MOON SIMULATOR",
-    "DATA ARCHIVE",
-    "ASTRONOMY",
-    "ALGORITHM",
-    "SYSTEM DESIGN",
-    "OUR TEAM"
-]
+pages = {
+    "HOME": "The starting point of our lunar archive.",
+    "LUNAR PHASES": "Discover the eight phases of the Moon.",
+    "LUNAR CALENDAR": "Explore lunar observations by date.",
+    "MOON SIMULATOR": "Explore recorded lunar movements.",
+    "DATA ARCHIVE": "Measurements, statistics, and visualizations.",
+    "ASTRONOMY": "Learn about the science behind the Moon.",
+    "ALGORITHM": "How astronomical data is processed.",
+    "SYSTEM DESIGN": "Explore the architecture of this project.",
+    "OUR TEAM": "Meet the people behind VIDENICHI."
+}
 
-page = st.radio(
-    "NAVIGATION",
-    pages,
-    horizontal=True,
-    label_visibility="collapsed"
-)
+st.markdown('<div class="section-label">EXPLORE THE ARCHIVE</div>',
+            unsafe_allow_html=True)
+
+if "selected_page" not in st.session_state:
+    st.session_state.selected_page = "HOME"
+
+for name, description in pages.items():
+    selected = st.session_state.selected_page == name
+
+    if st.button(
+        f"{'●' if selected else '○'}   {name}   —   {description}",
+        key=f"nav_{name}",
+        use_container_width=True
+    ):
+        st.session_state.selected_page = name
+
+page = st.session_state.selected_page
+
+st.markdown("---")
 
 st.markdown("---")
 
